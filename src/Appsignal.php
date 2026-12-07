@@ -31,6 +31,8 @@ class Appsignal
     use RecordsLogs;
     use RecordsMetrics;
 
+    public const string VERSION = '0.5.3';
+
     protected static ?self $instance = null;
     protected bool $initialized = false;
     protected ?string $basePath = null;
@@ -211,7 +213,7 @@ class Appsignal
                         'service.name' => ucfirst($this->framework ?? 'PHP') . ' Service',
                         'host.name' => gethostname() ?: 'unknown',
                         'appsignal.config.revision' => $this->getRevision(),
-                        'appsignal.config.language_integration' => 'php',
+                        'appsignal.config.language_integration' => 'php-' . self::VERSION,
                         'appsignal.config.app_path' => $this->getBasePath(),
                         ...new OpenTelemetryResourceAttributes($config)->toArray(),
                     ])
