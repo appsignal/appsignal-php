@@ -205,6 +205,16 @@ class AppsignalTest extends TestCase
         $this->assertStringNotContainsString("'name'", $warning);
     }
 
+    public function testResourceReportsLanguageIntegrationVersion(): void
+    {
+        $resource = Appsignal::getInstance()->buildResource(new Config());
+
+        $this->assertSame(
+            'php-' . Appsignal::VERSION,
+            $resource->getAttributes()->get('appsignal.config.language_integration')
+        );
+    }
+
     /** @var string[] */
     protected array $fixtures = [];
 
