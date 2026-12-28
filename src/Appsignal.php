@@ -212,7 +212,7 @@ class Appsignal
                     Attributes::create([
                         'service.name' => ucfirst($this->framework ?? 'PHP') . ' Service',
                         'host.name' => gethostname() ?: 'unknown',
-                        'appsignal.config.revision' => $this->getRevision(),
+                        'appsignal.config.revision' => $config->revision ?? $this->getRevision(),
                         'appsignal.config.language_integration' => 'php-' . self::VERSION,
                         'appsignal.config.app_path' => $this->getBasePath(),
                         ...new OpenTelemetryResourceAttributes($config)->toArray(),

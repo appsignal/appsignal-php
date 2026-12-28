@@ -215,6 +215,34 @@ class AppsignalTest extends TestCase
         );
     }
 
+    public function testResourceDoesNotAskGitWhenRevisionIsConfigured(): void
+    {
+        $appSignal = new class extends Appsignal {
+            public int $gitCalls = 0;
+
+            public function __construct() {}
+
+            protected function getRevisionFromGit(): string
+            {
+                $this->gitCalls++;
+
+                return 'from-git';
+            }
+        };
+
+        $revision = $appSignal->buildResource(new Config(revision: 'abc123'))
+            ->getAttributes()->get('appsignal.config.revision');
+
+        $this->assertSame('abc123', $revision);
+        $this->assertSame(0, $appSignal->gitCalls);
+
+        $revision = $appSignal->buildResource(new Config())
+            ->getAttributes()->get('appsignal.config.revision');
+
+        $this->assertSame('from-git', $revision);
+        $this->assertSame(1, $appSignal->gitCalls);
+    }
+
     /** @var string[] */
     protected array $fixtures = [];
 
